@@ -45,7 +45,7 @@ def index():
     if q:
         activities = [
             a for a in activities
-            if q in a["title"] or q in a["description"] or q in a["organizer"]
+            if q in a["title"] or q in a["description"] or q in a["organizer"] or q in a["location"]
         ]
     return render_template("index.html", activities=activities, q=q)
 
