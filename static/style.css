@@ -14,6 +14,15 @@ body {
 .topbar .brand { font-weight: 700; font-size: 18px; margin-right: 16px; }
 .container { max-width: 860px; margin: 28px auto; padding: 0 20px; }
 .hint, .meta { color: #667; font-size: 14px; }
+.search { display: flex; gap: 10px; margin: 16px 0; }
+.search input {
+  flex: 1;
+  max-width: 420px;
+  padding: 8px 12px;
+  border: 1px solid #bcc6d6;
+  border-radius: 6px;
+  font-size: 14px;
+}
 .activity-list { list-style: none; padding: 0; }
 .card {
   background: #fff;
