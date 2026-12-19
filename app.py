@@ -1,7 +1,7 @@
 import json
 import os
 
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -60,7 +60,7 @@ def signup(activity_id):
         abort(404)
 
     errors = []
-    success = False
+    success = request.method == "GET" and request.args.get("ok") == "1"
     form = {"name": "", "student_id": "", "phone": ""}
 
     if request.method == "POST":
@@ -94,8 +94,7 @@ def signup(activity_id):
                 }
             )
             save_signups(signups)
-            success = True
-            form = {"name": "", "student_id": "", "phone": ""}
+            return redirect(url_for("signup", activity_id=activity_id, ok=1))
 
     return render_template(
         "signup.html",
