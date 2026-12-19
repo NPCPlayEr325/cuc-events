@@ -76,8 +76,8 @@ def signup(activity_id):
 
         if not form["name"]:
             errors.append("请填写姓名")
-        if not (len(form["student_id"]) == 10 and form["student_id"].isdigit()):
-            errors.append("学号需为 10 位数字")
+        if not (len(form["student_id"]) == 12 and form["student_id"].isdigit()):
+            errors.append("学号需为 12 位数字")
         if not (len(form["phone"]) == 11 and form["phone"].isdigit()):
             errors.append("手机号需为 11 位数字")
 
