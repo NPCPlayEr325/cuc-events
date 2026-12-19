@@ -2,7 +2,15 @@
 {% block title %}首页 - 中传活动台{% endblock %}
 {% block content %}
 <h1>近期活动</h1>
+<form class="search" method="get" action="{{ url_for('index') }}">
+  <input type="text" name="q" value="{{ q }}" placeholder="搜索活动名称、主办方或简介">
+  <button class="button" type="submit">搜索</button>
+</form>
+{% if q %}
+<p class="hint">“{{ q }}”的搜索结果：共 {{ activities|length }} 场活动。</p>
+{% else %}
 <p class="hint">共 {{ activities|length }} 场活动，点击查看详情并报名。</p>
+{% endif %}
 <ul class="activity-list">
   {% for a in activities %}
   <li class="card">

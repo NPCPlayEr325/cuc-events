@@ -40,8 +40,14 @@ def find_activity(activity_id):
 
 @app.route("/")
 def index():
+    q = request.args.get("q", "").strip()
     activities = load_activities()
-    return render_template("index.html", activities=activities)
+    if q:
+        activities = [
+            a for a in activities
+            if q in a["title"] or q in a["description"] or q in a["organizer"] or q in a["location"]
+        ]
+    return render_template("index.html", activities=activities, q=q)
 
 
 @app.route("/activity/<int:activity_id>")
