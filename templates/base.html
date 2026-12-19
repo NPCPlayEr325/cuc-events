@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}校园活动报名{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <nav>
+      <a class="brand" href="{{ url_for('index') }}">中传活动台</a>
+      <a href="{{ url_for('index') }}">首页</a>
+      <a href="{{ url_for('api_events') }}">活动接口</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">校园活动报名系统 · 教学演示项目</footer>
+</body>
+</html>

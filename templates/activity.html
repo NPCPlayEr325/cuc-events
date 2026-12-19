@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ activity.title }} - 中传活动台{% endblock %}
+{% block content %}
+<h1>{{ activity.title }}</h1>
+<p class="meta">{{ activity.time }} · {{ activity.location }}</p>
+<p>{{ activity.description }}</p>
+<p class="meta">主办方：{{ activity.organizer }} · 名额 {{ activity.capacity }} 人</p>
+<p class="meta">已报名：{{ signups|length }} 人</p>
+<p><a class="button" href="{{ url_for('signup', activity_id=activity.id) }}">我要报名</a></p>
+{% endblock %}

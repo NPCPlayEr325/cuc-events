@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}首页 - 中传活动台{% endblock %}
+{% block content %}
+<h1>近期活动</h1>
+<p class="hint">共 {{ activities|length }} 场活动，点击查看详情并报名。</p>
+<ul class="activity-list">
+  {% for a in activities %}
+  <li class="card">
+    <h2><a href="{{ url_for('activity_detail', activity_id=a.id) }}">{{ a.title }}</a></h2>
+    <p class="meta">{{ a.time }} · {{ a.location }}</p>
+    <p>{{ a.description }}</p>
+    <p class="meta">主办：{{ a.organizer }} · 名额 {{ a.capacity }} 人</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
